@@ -74,17 +74,18 @@ export default function AboutPage() {
               variants={cardVariant}
               className="mb-3 text-3xl font-extrabold tracking-tight text-slate-900"
             >
-              About <span className="text-slate-900">Ecommerce Store</span>
+              About <span className="text-slate-900">Style Vista</span>
             </motion.h1>
 
             <motion.p
               variants={cardVariant}
               className="max-w-2xl text-sm text-slate-600 sm:text-base"
             >
-              Ecommerce Store is a Pakistan-based brand focused on stylish, practical
-              bags for everyday life — office, university, travel, and daily
-              carry. We keep it simple: clean designs, trusted delivery, and
-              clear support.
+              Style Vista is a fashion boutique for men and women. Explore
+              clothing collections, from the tailored black suit and white shirt
+              shown for men to the black and gold embroidered look shown for
+              women. Check each product listing for its fabric, available sizes,
+              colors, and care details.
             </motion.p>
 
             <div className="mt-6 grid gap-6 md:grid-cols-3 lg:grid-cols-1">
@@ -92,20 +93,20 @@ export default function AboutPage() {
                 {
                   icon: <FaSearch className="h-4 w-4 text-emerald-700" />,
                   label: "Selection",
-                  title: "Bags chosen with purpose",
-                  body: "We don’t dump random inventory. We list bags people actually use — backpacks, handbags, crossbody, travel and daily-carry styles.",
+                  title: "Men’s and women’s wear",
+                  body: "Browse clothing for men and women. The Style Vista collection features classic formal looks and elegant embroidered styles.",
                 },
                 {
                   icon: <FaTruck className="h-4 w-4 text-emerald-700" />,
                   label: "Delivery",
-                  title: "Packed & shipped with care",
-                  body: "We pack your bag properly and dispatch through courier with updates. We keep communication clear so you’re never confused.",
+                  title: "Product details before you order",
+                  body: "Review each item’s description for fabric, fit, available sizes, colors, and care instructions. Contact us if you need help choosing.",
                 },
                 {
                   icon: <FaCode className="h-4 w-4 text-emerald-700" />,
                   label: "Platform",
-                  title: "Built with modern tools",
-                  body: "Our store is built with Next.js, Prisma, PostgreSQL, and Supabase — to manage products, orders, and images reliably.",
+                  title: "A fashion collection for everyone",
+                  body: "Find men’s wear, women’s wear, and fashion collection pieces, selected with a focus on style and quality.",
                 },
               ].map((card) => (
                 <motion.div
@@ -134,7 +135,7 @@ export default function AboutPage() {
           <motion.div variants={cardVariant} className="relative">
             {/* "Showcase" base card */}
             <div className="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white/60 p-5 shadow-sm backdrop-blur">
-              {/* premium background for transparent PNGs */}
+              {/* Soft background behind the boutique artwork */}
               <div className="pointer-events-none absolute inset-0">
                 <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-slate-200/60 blur-3xl" />
                 <div className="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-emerald-200/50 blur-3xl" />
@@ -179,8 +180,8 @@ export default function AboutPage() {
                   >
                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gradient-to-br from-white to-slate-50">
                       <Image
-                        src="/bag-wom-aboutPage-removebg-preview.png"
-                        alt="Ecommerce Store bag showcase"
+                        src="/style-vista-fashion-boutique.jpg"
+                        alt="Style Vista Fashion Boutique artwork showing men's and women's fashion"
                         fill
                         priority
                         sizes="(max-width: 1024px) 90vw, 40vw"
@@ -190,10 +191,10 @@ export default function AboutPage() {
 
                     <div className="mt-3 flex items-center justify-between gap-2">
                       <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-                        Premium daily-carry
+                        Men’s and women’s wear
                       </span>
                       <span className="text-[11px] font-medium text-slate-600">
-                        Ecommerce Store
+                        Style Vista
                       </span>
                     </div>
                   </motion.div>
@@ -218,8 +219,8 @@ export default function AboutPage() {
                   >
                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gradient-to-br from-white to-slate-50">
                       <Image
-                        src="/bag-wom2-aboutPage-removebg-preview.png"
-                        alt="Ecommerce Store bag showcase 2"
+                        src="/style-vista-mark.png"
+                        alt="Style Vista crown and fashion-model logo"
                         fill
                         priority
                         sizes="(max-width: 1024px) 70vw, 30vw"
@@ -229,7 +230,7 @@ export default function AboutPage() {
 
                     <div className="mt-3 flex items-center justify-between gap-2">
                       <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-700">
-                        Clean design
+                        Style with confidence
                       </span>
                       <span className="text-[11px] font-medium text-slate-600">
                         Pakistan-based
@@ -249,10 +250,10 @@ export default function AboutPage() {
                 {/* bottom caption */}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                   <span className="rounded-full bg-white/70 px-3 py-1 font-semibold text-slate-800 ring-1 ring-slate-200/70">
-                    Transparent images? No problem ✅
+                    Fashion Boutique
                   </span>
                   <span className="rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
-                    Smooth motion + premium look
+                    Men’s Wear · Women’s Wear
                   </span>
                 </div>
               </div>
@@ -280,7 +281,7 @@ export default function AboutPage() {
             variants={cardVariant}
             className="text-xl font-extrabold tracking-tight text-slate-900"
           >
-            What you can expect from Ecommerce Store
+            What you can expect from Style Vista
           </motion.h2>
 
           <div className="mt-3 grid gap-4 text-sm text-slate-700 md:grid-cols-2">
@@ -292,7 +293,7 @@ export default function AboutPage() {
                 </h3>
               </div>
               <ul className="list-disc space-y-1 pl-5 text-xs sm:text-sm text-slate-600">
-                <li>Clear bag photos and simple descriptions.</li>
+                <li>Clear clothing photos and product descriptions.</li>
                 <li>Cash on Delivery and EasyPaisa options.</li>
                 <li>We confirm address & phone to avoid delivery issues.</li>
               </ul>
@@ -317,9 +318,9 @@ export default function AboutPage() {
             variants={cardVariant}
             className="pt-2 text-sm text-slate-600"
           >
-            We’re building Ecommerce Store with a simple goal: when you buy a bag from us,
-            you should feel confident using it daily — and comfortable ordering
-            again.
+            Style Vista brings men’s and women’s fashion together in one boutique.
+            We aim to make it easy to find product details and choose a look that
+            feels right for you.
           </motion.p>
 
           <motion.div variants={cardVariant} className="pt-3">
@@ -328,7 +329,7 @@ export default function AboutPage() {
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-slate-900 to-slate-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:from-slate-800 hover:to-slate-600 hover:shadow-md active:scale-[0.98]"
             >
               <HiSparkles className="h-4 w-4" />
-              <span>Browse bags</span>
+              <span>Browse fashion</span>
             </Link>
           </motion.div>
         </div>

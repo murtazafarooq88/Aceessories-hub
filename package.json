@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.1",
-    "@prisma/client": "^6.19.0",
+    "@prisma/adapter-pg": "6.19.3",
+    "@prisma/client": "6.19.3",
     "@supabase/supabase-js": "^2.85.0",
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",

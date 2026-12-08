@@ -22,11 +22,11 @@ export const dynamic = "force-dynamic";
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EASE_IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
 
-// ✅ Ecommerce Store brand config (edit if needed)
+// Style Vista brand config
 const BRAND = {
-  name: "Ecommerce Store",
-  tagline: "Bags & lifestyle store",
-  logoSrc: "/store-logo.svg", // ✅ place in /public
+  name: "Style Vista",
+  tagline: "Fashion Boutique",
+  logoSrc: "/style-vista-mark.png",
 };
 
 export default function RegisterPage() {
@@ -120,7 +120,7 @@ export default function RegisterPage() {
 
       <div className="store-auth-content relative flex min-h-[calc(100dvh-12rem)] items-center justify-center px-4 py-8 sm:px-8 sm:py-12">
         <div className="w-full max-w-5xl grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center">
-          {/* Left side – Ecommerce Store brand block */}
+          {/* Left side – Style Vista brand block */}
           <motion.div
             initial={{ opacity: 0, x: -18 }}
             animate={{ opacity: 1, x: 0 }}
