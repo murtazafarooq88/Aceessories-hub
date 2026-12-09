@@ -215,6 +215,7 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { AddToCartButton } from "../components/add-to-cart-button";
 
 type ProductImage = {
@@ -353,11 +354,13 @@ export function ProductsGrid({
                   {/* ✅ FIX: square container for 1080x1080 images */}
                   <div className="relative aspect-square w-full overflow-hidden bg-slate-100">
                     {product.images[0] ? (
-                      <img
+                      <Image
                         src={product.images[0].url}
                         alt={product.title}
-                        className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        unoptimized
+                        className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-xs text-slate-400">

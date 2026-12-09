@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi2";
 
@@ -15,7 +16,6 @@ type ProductGalleryProps = {
 };
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
-const EASE_IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
 
 export function ProductGallery({ images, alt }: ProductGalleryProps) {
   const [index, setIndex] = useState(0);
@@ -76,16 +76,16 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
         )}
 
         <AnimatePresence mode="wait">
-          <motion.img
+          <motion.div
             key={current.id}
-            src={current.url}
-            alt={alt}
-            className="h-full w-full object-cover object-center"
+            className="absolute inset-0"
             initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.35, ease: EASE_OUT }}
-          />
+          >
+            <Image src={current.url} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" unoptimized className="object-cover object-center" />
+          </motion.div>
         </AnimatePresence>
       </div>
 
@@ -96,17 +96,13 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
             <button
               key={img.id}
               onClick={() => setIndex(i)}
-              className={`aspect-square w-16 overflow-hidden rounded-xl border transition ${
+              className={`relative aspect-square w-16 overflow-hidden rounded-xl border transition ${
                 i === index
                   ? "border-emerald-600 ring-2 ring-emerald-200"
                   : "border-slate-200 hover:border-slate-300"
               }`}
             >
-              <img
-                src={img.url}
-                alt={`${alt} ${i + 1}`}
-                className="h-full w-full object-cover object-center"
-              />
+              <Image src={img.url} alt={`${alt} ${i + 1}`} fill sizes="64px" unoptimized className="object-cover object-center" />
             </button>
           ))}
         </div>

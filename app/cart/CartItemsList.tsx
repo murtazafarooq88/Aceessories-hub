@@ -122,6 +122,7 @@ import { getStockIssue } from "@/lib/stock";
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaTrash } from "react-icons/fa";
 
@@ -230,10 +231,13 @@ export function CartItemsList({
           >
             {imageUrl && (
               <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border border-slate-200/70 bg-slate-50 sm:h-20 sm:w-20">
-                <img
+                <Image
                   src={imageUrl}
                   alt={item.product.title}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  fill
+                  sizes="(max-width: 640px) 64px, 80px"
+                  unoptimized
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </div>
             )}

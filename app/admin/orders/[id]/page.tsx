@@ -305,7 +305,7 @@
 //         </Link>
 //       </div>
 
-//       {/* Order summary (Ecommerce Store glass) */}
+//       {/* Order summary (Style Vista glass) */}
 //       <motion.section
 //         initial={{ opacity: 0, y: 12 }}
 //         animate={{ opacity: 1, y: 0 }}

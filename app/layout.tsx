@@ -9,46 +9,44 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ecommerce Store",
-    template: "%s • Ecommerce Store",
+    default: "Style Vista",
+    template: "%s • Style Vista",
   },
-  description: "Ecommerce Store — premium essentials, simple shopping.",
-  applicationName: "Ecommerce Store",
+  description: "Style Vista Fashion Boutique — dress your style, live with confidence.",
+  applicationName: "Style Vista",
   keywords: [
-    "Ecommerce Store",
-    "Ecommerce Store",
-    "Bags",
-    "Backpacks",
-    "Wallets",
+    "Style Vista",
+    "Fashion Boutique",
+    "Fashion",
+    "Men's Wear",
+    "Women's Wear",
     "Ecommerce",
     "Pakistan",
     "Online Store",
   ],
   metadataBase: siteUrl(process.env.NEXT_PUBLIC_SITE_URL), // change to your real domain later
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png", // optional (add in /public if you want)
+    icon: "/style-vista-mark.png",
+    shortcut: "/style-vista-mark.png",
+    apple: "/style-vista-mark.png",
   },
   openGraph: {
-    title: "Ecommerce Store",
-    description: "Ecommerce Store — premium essentials, simple shopping.",
+    title: "Style Vista",
+    description: "Style Vista Fashion Boutique — dress your style, live with confidence.",
     type: "website",
-    siteName: "Ecommerce Store",
+    siteName: "Style Vista",
     images: [
       {
-        url: "/og.png", // optional (add in /public if you want)
-        width: 1200,
-        height: 630,
-        alt: "Ecommerce Store",
+        url: "/style-vista-fashion-boutique.jpg",
+        alt: "Style Vista Fashion Boutique",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ecommerce Store",
-    description: "Ecommerce Store — premium essentials, simple shopping.",
-    images: ["/og.png"], // optional
+    title: "Style Vista",
+    description: "Style Vista Fashion Boutique — dress your style, live with confidence.",
+    images: ["/style-vista-fashion-boutique.jpg"],
   },
 };
 

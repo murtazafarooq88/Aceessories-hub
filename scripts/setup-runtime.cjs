@@ -9,11 +9,16 @@ function checkNode() {
 }
 
 async function checkDatabase() {
-  const { PrismaClient } = require('@prisma/client');
-  const url = new URL(process.env.DATABASE_URL);
-  url.searchParams.set('connect_timeout', '5');
-  url.searchParams.set('pool_timeout', '5');
-  const prisma = new PrismaClient({ datasources: { db: { url: url.toString() } } });
+  const { PrismaPg } = require('@prisma/adapter-pg');
+  const { PrismaClient } = require('../app/generated/prisma');
+  const connectionUrl = new URL(process.env.DATABASE_URL);
+  connectionUrl.searchParams.set('uselibpqcompat', 'true');
+  const adapter = new PrismaPg({
+    connectionString: connectionUrl.toString(),
+    max: 1,
+    connectionTimeoutMillis: 15000,
+  });
+  const prisma = new PrismaClient({ adapter });
   try {
     const rows = await prisma.$queryRaw`SELECT to_regclass('public."Product"')::text AS product, to_regclass('public."User"')::text AS users, to_regclass('public."ContactMessage"')::text AS messages`;
     return rows[0]?.product && rows[0]?.users && rows[0]?.messages ? null : 'tables';

@@ -14,7 +14,10 @@ declare module "next-auth" {
 
 
 export const authConfig = {
-  adapter: PrismaAdapter(prisma) as NextAuthConfig["adapter"],
+  // The generated client lives at a custom path and uses the PostgreSQL driver
+  // adapter, while @auth/prisma-adapter types against @prisma/client's default
+  // generated client. Its runtime only calls the standard Prisma delegates.
+  adapter: (PrismaAdapter as unknown as (client: unknown) => NonNullable<NextAuthConfig["adapter"]>)(prisma),
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
   providers: [Credentials({

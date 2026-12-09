@@ -3,6 +3,7 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
+import Image from "next/image";
 import { FaStar, FaRegStar } from "react-icons/fa";
 import { HiUserCircle } from "react-icons/hi2";
 
@@ -156,13 +157,9 @@ export function ProductReviews({ reviews }: { reviews: ReviewPlain[] }) {
                   {r.images.map((img) => (
                     <div
                       key={img.id}
-                      className="h-14 w-14 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 sm:h-16 sm:w-16"
+                      className="relative h-14 w-14 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 sm:h-16 sm:w-16"
                     >
-                      <img
-                        src={img.url}
-                        alt="Review image"
-                        className="h-full w-full object-cover"
-                      />
+                      <Image src={img.url} alt="Review image" fill sizes="64px" unoptimized className="object-cover" />
                     </div>
                   ))}
                 </div>

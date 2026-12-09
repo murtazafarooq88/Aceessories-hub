@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
@@ -28,10 +28,13 @@ export function Navbar() {
 
   const [mobilePath, setMobilePath] = useState<string | null>(null);
   const mobileOpen = mobilePath === pathname;
-  const setMobileOpen = (value: boolean | ((open: boolean) => boolean)) => {
-    const open = typeof value === "function" ? value(mobileOpen) : value;
-    setMobilePath(open ? pathname : null);
-  };
+  const setMobileOpen = useCallback((value: boolean | ((open: boolean) => boolean)) => {
+    setMobilePath((currentPath) => {
+      const isOpen = currentPath === pathname;
+      const open = typeof value === "function" ? value(isOpen) : value;
+      return open ? pathname : null;
+    });
+  }, [pathname]);
   const menuButton = useRef<HTMLButtonElement>(null);
   const menuPanel = useRef<HTMLDivElement>(null);
 
@@ -65,7 +68,7 @@ export function Navbar() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("resize", onResize);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, setMobileOpen]);
 
   // ✅ cart badge count
   const [cartCount, setCartCount] = useState<number>(0);
@@ -185,8 +188,8 @@ export function Navbar() {
         <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <div className="relative h-9 w-9 shrink-0 sm:h-11 sm:w-11">
             <Image
-              src="/store-logo.svg"
-              alt="Ecommerce Store logo"
+              src="/style-vista-mark.png"
+              alt="Style Vista fashion boutique logo"
               fill
               className="object-contain transition-transform duration-300 group-hover:scale-105"
               priority
@@ -194,10 +197,10 @@ export function Navbar() {
           </div>
           <div className="min-w-0 leading-tight">
             <p className="text-sm sm:text-lg font-extrabold tracking-tight">
-              Ecommerce <span className="text-slate-500">Store</span>
+              Style <span className="text-slate-500">Vista</span>
             </p>
             <p className="store-tagline hidden text-xs text-slate-500 md:block">
-              Premium essentials • simple shopping
+              Fashion Boutique
             </p>
           </div>
         </Link>
@@ -350,7 +353,7 @@ export function Navbar() {
                   <FiUser className="h-3 w-3" /> {user?.name ?? "Account"}
                 </span>
               ) : (
-                "Welcome to Ecommerce Store"
+                "Welcome to Style Vista"
               )}
             </p>
           </div>
