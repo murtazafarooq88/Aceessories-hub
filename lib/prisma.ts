@@ -1,5 +1,6 @@
 // lib/prisma.ts
-import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@/app/generated/prisma";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
@@ -7,9 +8,18 @@ const globalForPrisma = globalThis as unknown as {
 
 export const prisma =
   globalForPrisma.prisma ??
-  new PrismaClient({
-    log: ["query", "error", "warn"],
-  });
+  (() => {
+    const connectionUrl = new URL(process.env.DATABASE_URL!);
+    connectionUrl.searchParams.set("uselibpqcompat", "true");
+    return new PrismaClient({
+      adapter: new PrismaPg({
+        connectionString: connectionUrl.toString(),
+        max: 1,
+        connectionTimeoutMillis: 15_000,
+      }),
+      log: ["query", "error", "warn"],
+    });
+  })();
 
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
